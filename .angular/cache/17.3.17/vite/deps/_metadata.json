@@ -1,0 +1,67 @@
+{
+  "hash": "98f38160",
+  "configHash": "05453552",
+  "lockfileHash": "436a2bf0",
+  "browserHash": "6a416c92",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "010d078b",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "444726ae",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "fa7f1582",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "1fc5906d",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "0b395d25",
+      "needsInterop": false
+    },
+    "@angular/platform-browser/animations": {
+      "src": "../../../../../node_modules/@angular/platform-browser/fesm2022/animations.mjs",
+      "file": "@angular_platform-browser_animations.js",
+      "fileHash": "3f5576cb",
+      "needsInterop": false
+    },
+    "leaflet-geosearch": {
+      "src": "../../../../../node_modules/leaflet-geosearch/dist/geosearch.module.js",
+      "file": "leaflet-geosearch.js",
+      "fileHash": "3c9a4c90",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-V3MRLDBN": {
+      "file": "chunk-V3MRLDBN.js"
+    },
+    "chunk-CF2XNTDC": {
+      "file": "chunk-CF2XNTDC.js"
+    },
+    "chunk-Q7SJ7Y7H": {
+      "file": "chunk-Q7SJ7Y7H.js"
+    },
+    "chunk-VAXOI7SM": {
+      "file": "chunk-VAXOI7SM.js"
+    },
+    "chunk-TXDUYLVM": {
+      "file": "chunk-TXDUYLVM.js"
+    }
+  }
+}

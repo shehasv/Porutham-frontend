@@ -1,0 +1,57 @@
+<div class="glass-panel result-container" *ngIf="result">
+
+  <!-- Overview Section -->
+  <div class="header-section">
+    <h2>Stars Have Spoken ✨</h2>
+    
+    <div class="score-card" [style.borderColor]="getScoreColor()">
+      <div class="score" [style.color]="getScoreColor()">
+        {{ result.score }} / {{ result.total }}
+      </div>
+      <div class="verdict">
+        Verdict: 
+        <span [class]="result.score >= 6 ? 'badge badge-success' : 'badge badge-error'">
+          {{ result.verdict }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Astrology Details -->
+  <div class="details-grid">
+    <div class="person-card">
+      <h3>👰 {{ result.bride.name }}</h3>
+      <div class="astro-data">
+        <p><strong>Nakshatra:</strong> {{ result.bride.nakshatra }} (Pada {{ result.bride.pada }})</p>
+        <p><strong>Rasi:</strong> {{ result.bride.rasi }}</p>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <h3>🤵 {{ result.groom.name }}</h3>
+      <div class="astro-data">
+        <p><strong>Nakshatra:</strong> {{ result.groom.nakshatra }} (Pada {{ result.groom.pada }})</p>
+        <p><strong>Rasi:</strong> {{ result.groom.rasi }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kerala 10-Porutham Breakdown -->
+  <div class="porutham-section">
+    <h3>The 10 Poruthams</h3>
+    <div class="porutham-grid">
+      <div class="porutham-item" *ngFor="let p of result.poruthams | keyvalue">
+        <div class="porutham-info">
+          <div class="porutham-name">{{ p.key | titlecase }}</div>
+          <div class="porutham-desc">{{ poruthamDescriptions[p.key] || '' }}</div>
+        </div>
+        <div class="porutham-status">
+          <span *ngIf="p.value" class="status-badge pass">Pass</span>
+          <span *ngIf="!p.value" class="status-badge fail">Fail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" (click)="reset.emit()">Check Another Match</button>
+</div>

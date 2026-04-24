@@ -1,0 +1,82 @@
+<div class="glass-panel form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    
+    <div class="split-layout">
+      <!-- Bride Section -->
+      <div class="person-section">
+        <h3><span class="emoji">👩</span> Bride Details</h3>
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" formControlName="brideName" class="input-field" 
+                 [class.invalid]="form.get('brideName')?.invalid && form.get('brideName')?.touched"
+                 placeholder="E.g., Anjali">
+          <div class="validation-error" [class.active]="form.get('brideName')?.invalid && form.get('brideName')?.touched">
+            Please enter bride's name
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Date & Time of Birth</label>
+          <input type="datetime-local" formControlName="brideDob" class="input-field"
+                 [class.invalid]="form.get('brideDob')?.invalid && form.get('brideDob')?.touched">
+          <div class="validation-error" [class.active]="form.get('brideDob')?.invalid && form.get('brideDob')?.touched">
+            <span *ngIf="form.get('brideDob')?.errors?.['required']">Date and time of birth is required</span>
+            <span *ngIf="form.get('brideDob')?.errors?.['underage']">Person must be at least 18 years old</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Place of Birth</label>
+          <input type="text" formControlName="bridePlace" class="input-field"
+                 [class.invalid]="form.get('bridePlace')?.invalid && form.get('bridePlace')?.touched"
+                 placeholder="E.g., Trivandrum">
+          <div class="validation-error" [class.active]="form.get('bridePlace')?.invalid && form.get('bridePlace')?.touched">
+            Place of birth is required
+          </div>
+        </div>
+      </div>
+
+      <!-- Groom Section -->
+      <div class="person-section">
+        <h3><span class="emoji">👨</span> Groom Details</h3>
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" formControlName="groomName" class="input-field"
+                 [class.invalid]="form.get('groomName')?.invalid && form.get('groomName')?.touched"
+                 placeholder="E.g., Rahul">
+          <div class="validation-error" [class.active]="form.get('groomName')?.invalid && form.get('groomName')?.touched">
+            Please enter groom's name
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Date & Time of Birth</label>
+          <input type="datetime-local" formControlName="groomDob" class="input-field"
+                 [class.invalid]="form.get('groomDob')?.invalid && form.get('groomDob')?.touched">
+          <div class="validation-error" [class.active]="form.get('groomDob')?.invalid && form.get('groomDob')?.touched">
+            <span *ngIf="form.get('groomDob')?.errors?.['required']">Date and time of birth is required</span>
+            <span *ngIf="form.get('groomDob')?.errors?.['underage']">Person must be at least 18 years old</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Place of Birth</label>
+          <input type="text" formControlName="groomPlace" class="input-field"
+                 [class.invalid]="form.get('groomPlace')?.invalid && form.get('groomPlace')?.touched"
+                 placeholder="E.g., Kochi">
+          <div class="validation-error" [class.active]="form.get('groomPlace')?.invalid && form.get('groomPlace')?.touched">
+            Place of birth is required
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error-msg">{{error}}</div>
+
+    <button type="submit" class="btn-primary calculate-btn" [disabled]="form.invalid || loading">
+      {{ loading ? 'Calculating Stars...' : 'Calculate Porutham' }}
+    </button>
+  </form>
+</div>
