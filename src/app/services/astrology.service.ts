@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class AstrologyService {
-  private apiUrl = 'http://localhost:3000/api/match';
+  private apiUrl = 'https://porutham-be.netlify.app/api/match';
 
   constructor(private http: HttpClient) {}
 
